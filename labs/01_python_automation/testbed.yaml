@@ -1,0 +1,45 @@
+testbed:
+  name: MyNetwork
+
+devices:
+  R1:
+    type: iosxe
+    os: iosxe
+    credentials:
+      default:
+        username: cisco
+        password: cisco
+      enable:
+        password: cisco
+    connections:
+      cli:
+        protocol: ssh
+        ip: 10.0.0.103
+
+  R2:
+    type: iosxe
+    os: iosxe
+    credentials:
+      default:
+        username: cisco
+        password: cisco
+      enable:
+        password: cisco
+    connections:
+      cli:
+        protocol: ssh
+        ip: 10.0.0.104
+
+  R3:
+    type: iosxe
+    os: iosxe
+    credentials:
+      default:
+        username: cisco
+        password: cisco
+      enable:
+        password: cisco
+    connections:
+      cli:
+        protocol: ssh
+        ip: 10.0.0.105
