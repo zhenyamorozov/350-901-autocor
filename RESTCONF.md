@@ -76,7 +76,7 @@ Two approaches:
 
 Usage pattern: retrieve, modify payload, apply changes.
 
-# 🧪 Construct and Send RESTCONF Requests
+# 🧪 RESTCONF in Bruno
 Bruno collection: `AUTOCOR/labs/03_restconf/RESTCONF`
 
 * Discover authentication (`WWW-Authenticate` response header)
@@ -88,3 +88,8 @@ Bruno collection: `AUTOCOR/labs/03_restconf/RESTCONF`
 * Discover RPCs - `/restconf/operations`
 * RPC calls: save config and reload - always use `POST`, `/restconf/operations/cisco-ia:save-config`, `/restconf/operations/Cisco-IOS-XE-rpc:reload`
 
+# 🧪 RESTCONF in Python
+Script:  `AUTOCOR/labs/03_restconf/restconf-automation.py`
+
+* Function to configure a subinterface with IP address and mask - `PATCH /restconf/data/Cisco-IOS-XE-native:native/interface/GigabitEthernet`
+* Function to enable an interface - `DELETE /restconf/data/Cisco-IOS-XE-native:native/interface/GigabitEthernet={if_id}/shutdown`. The absence of the `shutdown` leaf indicates that the interface is enabled (YANG  `type empty;`). This is an awkward design but it is what it is.

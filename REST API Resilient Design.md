@@ -13,6 +13,7 @@ REST API issues (things that can go wrong):
 * 403 Forbidden - Authorization issue
 * 404 Not Found
 * 405 Method Not Allowed
+* 406 Not Acceptable - does not like the `Accept` header
 * 409 Conflict
 * 429 Too Many Requests
 * 500 Internal Server Error

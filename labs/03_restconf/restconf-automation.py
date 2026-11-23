@@ -104,4 +104,4 @@ if __name__ == '__main__':
         enable_interface(
             device_ip=d.get('ip'),
             if_id=if_id,
-        )        
+        )
