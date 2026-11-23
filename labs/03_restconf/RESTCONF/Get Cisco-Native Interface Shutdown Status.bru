@@ -1,0 +1,16 @@
+meta {
+  name: Get Cisco-Native Interface Shutdown Status
+  type: http
+  seq: 17
+}
+
+get {
+  url: https://10.0.0.103/restconf/data/Cisco-IOS-XE-native:native/interface/GigabitEthernet=2.50/shutdown
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
