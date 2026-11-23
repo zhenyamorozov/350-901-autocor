@@ -79,11 +79,12 @@ Usage pattern: retrieve, modify payload, apply changes.
 # 🧪 Construct and Send RESTCONF Requests
 Bruno collection: `AUTOCOR/labs/03_restconf/RESTCONF`
 
-* Discover authentication
-* Get interfaces
-* Get YANG models
-* Get operational data
-* Configure interface and ACL
-* Delete a leaf
-* RPC calls: save config and reload
+* Discover authentication (`WWW-Authenticate` response header)
+* Get interfaces  - `/restconf/data/ietf-interfaces:interfaces`
+* Get YANG models  - `/restconf/data/ietf-yang-library:modules-state`
+* Get operational data - `/restconf/data/ietf-interfaces:interfaces-state`
+* Configure interface and ACL - `PATCH` with payload
+* Delete a leaf - `DELETE` with full leaf URI
+* Discover RPCs - `/restconf/operations`
+* RPC calls: save config and reload - always use `POST`, `/restconf/operations/cisco-ia:save-config`, `/restconf/operations/Cisco-IOS-XE-rpc:reload`
 
