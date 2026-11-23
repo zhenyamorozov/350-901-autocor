@@ -1,0 +1,30 @@
+meta {
+  name: GET YANG Modules
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://10.0.0.103/restconf/data/ietf-yang-library:modules-state
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  console.log(
+    res.getBody()['ietf-yang-library:modules-state']
+    .module
+    .map(m => m.name)
+    .sort()
+    .join('\n')
+  )
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  The post-response script here prints a neat list of supported modules in the terminal.
+}

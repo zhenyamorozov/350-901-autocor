@@ -1,0 +1,16 @@
+meta {
+  name: Verify Interface Configuration
+  type: http
+  seq: 10
+}
+
+get {
+  url: https://10.0.0.103/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Discover Authentication
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://10.0.0.103/restconf
+  body: none
+  auth: none
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  This request uses trial-and-error to identify the authentication method of the RESTCONF API on the target device.
+  The response header contains `www-authenticate: Basic realm="restconf"` which indicates Basic HTTP Auth (username/password).
+}

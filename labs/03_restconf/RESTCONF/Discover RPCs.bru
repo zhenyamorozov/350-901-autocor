@@ -1,0 +1,30 @@
+meta {
+  name: Discover RPCs
+  type: http
+  seq: 13
+}
+
+get {
+  url: https://10.0.0.103/restconf/operations
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  console.log(
+    Object.keys(
+      res.getBody()['ietf-restconf:operations']
+    )
+    .sort()
+    .join('\n')
+  )
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  The post-response script here prints the list of operations neatly.
+}

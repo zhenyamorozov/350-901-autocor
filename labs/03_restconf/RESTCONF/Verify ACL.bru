@@ -1,0 +1,55 @@
+meta {
+  name: Verify ACL
+  type: http
+  seq: 12
+}
+
+get {
+  url: https://10.0.0.103/restconf/data/Cisco-IOS-XE-native:native/ip/access-list
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "Cisco-IOS-XE-acl:standard": [
+      {
+        "name": "LAB_ACL",
+        "access-list-seq-rule": [
+          {
+            "sequence": "10",
+            "permit": {
+              "std-ace": {
+                "ipv4-address-prefix": "10.1.1.0",
+                "mask": "0.0.0.255"
+              }
+            }
+          },
+          {
+            "sequence": "20",
+            "permit": {
+              "std-ace": {
+                "ipv4-address-prefix": "10.2.2.0",
+                "mask": "0.0.0.255"
+              }
+            }
+          },
+          {
+            "sequence": "30",
+            "permit": {
+              "std-ace": {
+                "ipv4-address-prefix": "10.4.4.0",
+                "mask": "0.0.0.255"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
