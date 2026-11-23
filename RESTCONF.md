@@ -75,3 +75,15 @@ Two approaches:
 * "Bulk": general URI, payload includes full data structure : `/restconf/data`
 
 Usage pattern: retrieve, modify payload, apply changes.
+
+# 🧪 Construct and Send RESTCONF Requests
+Bruno collection: `AUTOCOR/labs/03_restconf/RESTCONF`
+
+* Discover authentication
+* Get interfaces
+* Get YANG models
+* Get operational data
+* Configure interface and ACL
+* Delete a leaf
+* RPC calls: save config and reload
+
