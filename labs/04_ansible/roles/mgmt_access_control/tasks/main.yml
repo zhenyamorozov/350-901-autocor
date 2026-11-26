@@ -3,23 +3,33 @@
 
 - name: Define management ACL
   cisco.ios.ios_acls:
+    state: replaced
     config:
       - afi: ipv4
         acls:
           - name: SSH_MGMT
             acl_type: standard
             aces:
-              - grant: permit
+              # Use explicit sequence numbers and `host` ACL statement
+              # for single addresses to achieve idempotency  
+              - sequence: 10
+                grant: permit
                 source:
-                  address: 10.0.0.102
-              - grant: permit
+                  host: 10.0.0.102
+              - sequence: 20
+                grant: permit
                 source:
                   address: 10.0.10.0
                   wildcard_bits: 0.0.0.255
 
 - name: Apply management ACL to VTY lines
+  # Achieving idempotency by applying the commands to lines
+  # 0-4 and 5-15 separately to exactly match the IOS config
   cisco.ios.config:
     lines:
       - "access-class SSH_MGMT in"
       - "transport input ssh"
-    parents: "line vty 0 15"
+    parents: "{{ item }}"
+  loop:
+    - "line vty 0 4"
+    - "line vty 5 15"
