@@ -1,0 +1,7 @@
+---
+- name: Secure Management Access
+  hosts: all
+  gather_facts: no
+
+  roles: 
+    - mgmt_access_control

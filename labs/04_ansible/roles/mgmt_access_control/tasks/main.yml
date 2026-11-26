@@ -1,0 +1,25 @@
+---
+# tasks file for roles/mgmt_access_control
+
+- name: Define management ACL
+  cisco.ios.ios_acls:
+    config:
+      - afi: ipv4
+        acls:
+          - name: SSH_MGMT
+            acl_type: standard
+            aces:
+              - grant: permit
+                source:
+                  address: 10.0.0.102
+              - grant: permit
+                source:
+                  address: 10.0.10.0
+                  wildcard_bits: 0.0.0.255
+
+- name: Apply management ACL to VTY lines
+  cisco.ios.config:
+    lines:
+      - "access-class SSH_MGMT in"
+      - "transport input ssh"
+    parents: "line vty 0 15"
