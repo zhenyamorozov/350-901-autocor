@@ -8,7 +8,7 @@ Collections:
 
 Modules in the `cisco.ios` collection (over 60):
 * `ios_vlans`
-* `ios_insterfaces`
+* `ios_interfaces`
 * `ios_bgp`
 * `ios_ospf`
 * `ios_acls`
@@ -31,6 +31,26 @@ ansible-doc cisco.ios.ios_bgp_global
 * YAML or INI - different formats and syntaxes
 * Nested groups
 * `core-router-1 ansible_host=10.1.1.1`
+
+# Playbook keywords
+* `become` - escalate privileges (`enable` in network automation).
+* `vars` - constants, defined before the play starts.
+* `loop: "{{ my_list }}"` - iteration. `item` is the built-in variable for list item.
+* `when: device_type == 'ios-xe'` - if the condition is false, the task is skipped.
+* `register: acl_result` - capture output in a variable.
+* `roles` - group tasks into a reusable, importable package. Roles run prior to the tasks defined in the playbook, tasks are (supposed to be) more specific.
+* `pre_tasks` / `post_tasks` - these tasks run before/after the `roles` and `tasks` sections.
+* `handlers` - only run when "notified": `notify: "Save config"`.
+* `delegate_to` - execute the task on a host different from the current one (e.g. update an external database).
+* `tags` - labels the tesk so you can run a subset of playbook: `ansible-playbook site.yaml --tags "security"`.
+* `set_fact` - create a new variable on the fly.
+
+Task execution order:
+1. `pre_tasks`
+2. `roles`
+3. `tasks`
+4. `post_tasks`
+
 
 # Variables
 Variables are defined in:
@@ -165,6 +185,13 @@ Use roles to define and reuse common configuration tasks applied to devices. Thi
 ```
 
 Roles can be shared in Git or in the Ansible community.
+
+# Jinja2
+
+* Variables: `{{ variable_name}}`
+* Conditionals: `{% if condition %} ... {% endif %}` 
+* Loops: `{% for item in list %} ... {% endfor %}`
+* Filters: `{{ variable | upper }}`, `{{ variable | default('fallback') }}`
 
 # 🧪Ansible
 

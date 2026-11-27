@@ -94,7 +94,7 @@ Data types:
 
 De-facto common types, defined in OpenConfig or vendor modules:
 * `mac-address`
-* `interfface-name`
+* `interface-name`
 * `vlan-id`
 
 The data type lookup order:
