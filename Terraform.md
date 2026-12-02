@@ -252,6 +252,14 @@ variable "environment" {
 }
 ```
 
+Assign values to variables:
+* Default value - defined in `variables.tf`
+* `terraform.tfvars` - loaded automatically
+* Any file ending with `.auto.tfvars` - loaded automatically
+* Explicitly passed variable file: `terraform apply -var-file="branch1.tfvars"`
+* Quick command line overrides: `terraform apply -var="vlan_id=200" -var="vlan_name=HR"`
+* Environment variables with the prefix `TF_VAR_`
+
 Use:
 ```
 resource "iosxe_vlan" "branch_vlan" {
@@ -261,15 +269,7 @@ resource "iosxe_vlan" "branch_vlan" {
 }
 ```
 
-Assign values to variables:
-* Default value - defined in `variables.tf`
-* `terraform.tfvars` - loaded automatically
-* Any file ending with `.auto.tfvars` - loaded automatically
-* Explicitly passed variable file: `terraform apply -var-file="branch1.tfvars"`
-* Quick command line overrides: `terraform apply -var="vlan_id=200" -var="vlan_name=HR"`
-* Environment variables with the prefix `TF_VAR_`
-
-Maps (~Python dicts):
+Maps (~Python dicts)
 Define:
 ``` hcl
 variable "branch_vlans" {
@@ -341,3 +341,58 @@ terraform {
   }
 }
 ```
+
+
+# 🧪 Terraform
+
+
+# 🧪Lab: Pure Routing Dependency Chain (R1, R2, R3)
+
+Extra lab - chain of dependent resources: `bgp_hub_and_spoke.tf`
+
+## Scenario
+Implement a Hub-and-Spoke routing architecture where R1 acts as the Hub and R2/R3 act as Spokes. The goal is to enforce a strict order of operations using Terraform dependencies.
+
+## Topology
+- **R1 (Hub):** IP `10.0.0.103`
+- **R2 (Spoke):** IP `10.0.0.104`
+- **R3 (Spoke):** IP `10.0.0.105`
+
+## Technical Requirements
+
+### Phase 1: Identity (Loopbacks)
+Create a Loopback 0 interface on all three routers.
+- **R1:** `1.1.1.1/32`
+- **R2:** `2.2.2.2/32`
+- **R3:** `3.3.3.3/32`
+- **Constraint:** These must be created first as they serve as the BGP Router-IDs.
+
+### Phase 2: Security (ACL)
+On **R1**, create a Standard ACL named `SPOKE_ALLOW`.
+- **Rule 1:** Permit `2.2.2.2` (R2 Loopback)
+- **Rule 2:** Permit `3.3.3.3` (R3 Loopback)
+- **Dependency:** This ACL must exist before any BGP sessions are established.
+
+### Phase 3: Routing (BGP)
+On **R1**, configure BGP peering with R2 and R3.
+- **Neighbor R2:** `2.2.2.2`
+- **Neighbor R3:** `3.3.3.3`
+- **Dependency:** The BGP resources must `depend_on` the `SPOKE_ALLOW` ACL.
+- **Reference:** Use the Loopback resource attributes from R2 and R3 as the neighbor IPs.
+
+### Phase 4: Access Control (VTY)
+Secure the management plane on all routers.
+- **Target:** `line vty 0 15`
+- **Commands:** 
+    - `access-class SPOKE_ALLOW in` (on R1)
+    - `transport input ssh`
+- **Dependency:** The VTY configuration must depend on the ACL creation.
+
+---
+
+## Success Criteria
+1. **No Manual Steps:** All configuration is pushed via `terraform apply`.
+2. **Dependency Graph:** Running `terraform graph` shows the correct flow: `Loopbacks` $\rightarrow$ `ACL` $\rightarrow$ `BGP`.
+3. **Verification:** 
+    - `show ip bgp summary` on R1 shows neighbors as `Established`.
+    - `show run | section line vty` shows the `access-class` is applied.
