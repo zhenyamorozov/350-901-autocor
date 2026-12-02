@@ -1,0 +1,26 @@
+---
+- name: Managae router interfaces
+  hosts: all
+  gather_facts: no
+  tasks:
+
+    - name: Read interface definitions from CSV
+      read_csv:
+        path: interfaces.csv
+      delegate_to: localhost
+      run_once: yes
+      register: interface_details
+
+    - name: deb
+      debug:
+        msg: item
+      loop: "{{ interface_details.list | selectattr('Device', 'equalto', inventory_hostname) | list }}"
+
+
+    - name: Configure base interfaces
+      cisco.ios.ios_interfaces:
+        config:
+          - name: item['Name']
+            description: item['Description']
+
+      loop: "{{ interface_details.list | selectattr('Device', 'equalto', inventory_hostname) | list }}"

@@ -1,0 +1,10 @@
+Device,Name,Description,IP Address,IP Mask
+R1, GigabitEthernet1, Network management interface, 10.0.0.103, 255.255.255.0
+R1, GigabitEthernet2, Management department interface, 192.168.10.1, 255.255.255.0
+R1, GigabitEthernet3, Engineering department interface, 192.168.20.1, 255.255.255.0
+R2, GigabitEthernet1, Network management interface, 10.0.0.104, 255.255.255.0
+R2, GigabitEthernet2, Management department interface, 192.168.10.2, 255.255.255.0
+R2, GigabitEthernet3, Engineering department interface, 192.168.20.2, 255.255.255.0
+R3, GigabitEthernet1, Network management interface, 10.0.0.105, 255.255.255.0
+R3, GigabitEthernet2, Management department interface, 192.168.10.3, 255.255.255.0
+R3, GigabitEthernet3, Engineering department interface, 192.168.20.3, 255.255.255.0

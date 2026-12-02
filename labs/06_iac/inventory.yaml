@@ -1,0 +1,14 @@
+all:
+  hosts:
+    R1:
+      ansible_host: 10.0.0.103
+    R2:
+      ansible_host: 10.0.0.104
+    R3:
+      ansible_host: 10.0.0.105
+  vars:
+    ansible_network_os: ios
+    ansible_connection: network_cli
+    ansible_user: cisco
+    ansible_password: cisco
+    ansible_host_key_checking: false
