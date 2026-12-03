@@ -91,7 +91,6 @@ grep -Eq "chnaged=([1-9][0-9]*)" /tmp/ans.out && { echo "Drift detected"; exit 2
 Terraform - use **plan** with detailed exit codes:
 ``` bash
 terraform plan -detailed-exitcode -no-color -out=tfplan
-
 # save the exit code into variable
 rc=$?
 # turn on "exit on error" behavior - this is not needed here
