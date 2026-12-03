@@ -1,16 +1,26 @@
 ---
+- name: Local preparations
+  hosts: localhost
+  gather_facts: no
+  connection: local
+  tasks:
+    - name: Read interface definitions from CSV
+      read_csv:
+        path: interfaces.csv
+      register: interface_csv
+    - name: Save interface definitions
+      set_fact: 
+        interface_data: "{{ interface_csv }}"
+
 - name: Manage Router Interfaces as Code
   hosts: all
   gather_facts: no
 
   tasks:
-    - name: Read interface definitions from CSV
-      read_csv:
-        path: interfaces.csv
-      delegate_to: localhost
-      run_once: true
-      register: interface_data
-
+    - name: Set interface data fact
+      set_fact:
+        interface_data: "{{ hostvars['localhost']['interface_data'] }}"
+        
     - name: Enable interfaces and set descriptions
       cisco.ios.ios_interfaces:
         config:
