@@ -10,7 +10,7 @@
       register: interface_csv
     - name: Save interface definitions
       set_fact: 
-        interface_data: "{{ interface_csv }}"
+        interface_data: "{{ interface_csv.list }}"
 
 - name: Manage Router Interfaces as Code
   hosts: all
@@ -28,12 +28,12 @@
             description: "{{ item.description }}"
             enabled: true
         state: merged
-      loop: "{{ interface_data.list | selectattr('device', 'equalto', inventory_hostname) | list }}"
+      loop: "{{ interface_data | selectattr('device', 'equalto', inventory_hostname) | list }}"
 
     - name: Build L3 interface configuration list
       set_fact:
         l3_config: "{{ l3_config | default([]) + [{'name': item.interface, 'ipv4': [{'address': item.ip_address}]}] }}"
-      loop: "{{ interface_data.list | selectattr('device', 'equalto', inventory_hostname) | list }}"
+      loop: "{{ interface_data | selectattr('device', 'equalto', inventory_hostname) | list }}"
 
     - name: Configure IP addresses on interfaces
       cisco.ios.ios_l3_interfaces:
