@@ -1,0 +1,10 @@
+device,interface,description,ip_address
+R1,GigabitEthernet1,MGMT_ACCESS,10.0.0.103/24
+R1,GigabitEthernet2,MANAGEMENT,192.168.10.1/24
+R1,GigabitEthernet3,ENGINEERING,192.16.20.1/24
+R2,GigabitEthernet1,MGMT_ACCESS,10.0.0.104/24
+R2,GigabitEthernet2,MANAGEMENT,192.168.10.2/24
+R2,GigabitEthernet3,ENGINEERING,192.16.20.2/24
+R3,GigabitEthernet1,MGMT_ACCESS,10.0.0.105/24
+R3,GigabitEthernet2,MANAGEMENT,192.168.10.3/24
+R3,GigabitEthernet3,ENGINEERING,192.16.20.3/24
