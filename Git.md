@@ -1,3 +1,4 @@
+Merge conflict syntax:
 ``` git
 # policies/acl_guest_iosxe.cfg
 ip access-list extended GUEST_INTERNET
