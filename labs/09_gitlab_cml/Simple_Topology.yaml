@@ -1,0 +1,287 @@
+annotations:
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: 10.1.1.201
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -360.0
+    y1: -160.0
+    z_index: 0
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: 10.1.1.202
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -240.0
+    y1: -160.0
+    z_index: 0
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: 10.1.1.203
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -120.0
+    y1: -160.0
+    z_index: 0
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: EXT-CONN
+    node_definition: external_connector
+    parameters: {}
+    ram: null
+    tags: []
+    x: -200
+    y: -520
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "version 17.3\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nservice call-home\nplatform qfp utilization monitor load 80\nplatform punt-keepalive disable-kernel-core\nplatform console serial\n!\nhostname R1\n!\nboot-start-marker\nboot-end-marker\n!\nno logging console\n!\nno aaa new-model\n!\nlogin on-success log\nsubscriber templating\n!\nmultilink bundle-name authenticated\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n!\ncrypto pki trustpoint TP-self-signed-3122537655\n enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-3122537655\n revocation-check none\n rsakeypair TP-self-signed-3122537655\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n  <certificate content here>\n  quit\n!\ncrypto pki certificate chain TP-self-signed-3122537655\n certificate self-signed 01\n  <certificate content here>\n  quit\n!\nlicense udi pid CSR1000V sn 9LRFX5O9PAL\ndiagnostic bootup level minimal\nmemory free low-watermark processor 71464\n!\nspanning-tree extend system-id\n!\nredundancy\n!\ninterface GigabitEthernet1\n ip address 10.1.1.201 255.255.255.0\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet2\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet3\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\nip forward-protocol nd\nno ip http server\nip http secure-server\n!\nip route 0.0.0.0 0.0.0.0 10.1.1.255\n!\ncontrol-plane\n!\nline con 0\n exec-timeout 0 0\n stopbits 1\n!\nline vty 0\n exec-timeout 0 0\n login\n transport input ssh\n!\nline vty 1\n exec-timeout 0 0\n login\n length 0\n transport input ssh\n!\nline vty 2 4\n exec-timeout 0 0\n login\n transport input ssh\n!\ncall-home\n contact-email-addr sch-smart-licensing@cisco.com\n profile CiscoTAC-1\n  active\n  destination transport-method http\n!\nend\n"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1
+    node_definition: csr1000v
+    parameters: {}
+    ram: null
+    tags: []
+    x: -320
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "version 17.3\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nservice call-home\nplatform qfp utilization monitor load 80\nplatform punt-keepalive disable-kernel-core\nplatform console serial\n!\nhostname R2\n!\nboot-start-marker\nboot-end-marker\n!\nno logging console\n!\nno aaa new-model\n!\nlogin on-success log\nsubscriber templating\n!\nmultilink bundle-name authenticated\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n  <certificate content here>\n  quit\n!\nlicense udi pid CSR1000V sn 9K1Q58CT7AQ\ndiagnostic bootup level minimal\nmemory free low-watermark processor 71464\n!\nspanning-tree extend system-id\n!\nredundancy\n!\ninterface GigabitEthernet1\n ip address 10.1.1.202 255.255.255.0\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet2\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet3\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\nip forward-protocol nd\nno ip http server\nip http secure-server\n!\nip route 0.0.0.0 0.0.0.0 10.1.1.255\n!\ncontrol-plane\n!\nline con 0\n exec-timeout 0 0\n stopbits 1\n!\nline vty 0 4\n exec-timeout 0 0\n login\n transport input ssh\n!\ncall-home\n contact-email-addr sch-smart-licensing@cisco.com\n profile CiscoTAC-1\n  active\n  destination transport-method http\n!\nend\n"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R2
+    node_definition: csr1000v
+    parameters: {}
+    ram: null
+    tags: []
+    x: -200
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "version 17.3\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nservice call-home\nplatform qfp utilization monitor load 80\nplatform punt-keepalive disable-kernel-core\nplatform console serial\n!\nhostname R3\n!\nboot-start-marker\nboot-end-marker\n!\nno logging console\n!\nno aaa new-model\n!\nlogin on-success log\nsubscriber templating\n!\nmultilink bundle-name authenticated\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n  <certificate content here>\n  quit\n!\nlicense udi pid CSR1000V sn 9A975PLVEH9\ndiagnostic bootup level minimal\nmemory free low-watermark processor 71464\n!\nspanning-tree extend system-id\n!\nredundancy\n!\ninterface GigabitEthernet1\n ip address 10.1.1.203 255.255.255.0\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet2\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet3\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\nip forward-protocol nd\nno ip http server\nip http secure-server\n!\nip route 0.0.0.0 0.0.0.0 10.1.1.255\n!\ncontrol-plane\n!\nline con 0\n exec-timeout 0 0\n stopbits 1\n!\nline vty 0 4\n exec-timeout 0 0\n login\n transport input ssh\n!\ncall-home\n contact-email-addr sch-smart-licensing@cisco.com\n profile CiscoTAC-1\n  active\n  destination transport-method http\n!\nend\n"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R3
+    node_definition: csr1000v
+    parameters: {}
+    ram: null
+    tags: []
+    x: -80
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: SW
+    node_definition: unmanaged_switch
+    parameters: {}
+    ram: null
+    tags: []
+    x: -200
+    y: -360
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i4
+        label: port4
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i5
+        label: port5
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i6
+        label: port6
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i7
+        label: port7
+        mac_address: null
+        type: physical
+        slot: 7
+links:
+  - id: l0
+    n1: n0
+    n2: n4
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: ext-conn-0-port<->unmanaged-switch-0-port0
+  - id: l1
+    n1: n4
+    n2: n1
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: unmanaged-switch-0-port1<->csr1000v-0-GigabitEthernet1
+  - id: l2
+    n1: n4
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: unmanaged-switch-0-port2<->csr1000v-1-GigabitEthernet1
+  - id: l3
+    n1: n4
+    n2: n3
+    i1: i3
+    i2: i1
+    conditioning: {}
+    label: unmanaged-switch-0-port3<->csr1000v-2-GigabitEthernet1
+lab:
+  description: ''
+  notes: ''
+  title: Simple Topology
+  version: 0.3.0
