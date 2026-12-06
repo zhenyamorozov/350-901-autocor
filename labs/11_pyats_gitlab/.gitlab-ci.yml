@@ -1,0 +1,81 @@
+stages:
+  - validate
+  - test
+  - deploy
+
+variables:
+  TEST_DIR: "testing_env"
+  PRODUCTION_DIR: "production_env"
+
+validate-yaml-and-csv:
+  stage: validate
+  image: python:3.13
+  before_script:
+    - pip install yamllint --quiet
+  script:
+    - echo "Validating YAML files..."
+    # Validate YAML (line-length disabled)
+    - 'yamllint -d "{extends: relaxed, rules: {line-length: disable, new-line-at-end-of-file: disable}}" $(find . -name "*.yaml" -o -name "*.yml" | grep -v .git)'
+    # Validate CSV
+    - echo "Validating CSV files..."
+    - python -c "import csv,sys; [csv.reader(open(f)).line_num for f in sys.argv[1:]]" $(find . -name "*.csv" | grep -v .git) 2>/dev/null || true
+
+deploy_cml:
+  stage: test
+  image: python:3.13
+  before_script:
+    - pip install --no-cache-dir virl2-client
+  script:
+    - echo "Deploying lab into CML..."
+    - cd $TEST_DIR
+    - python3 cml_manage_topology.py up
+
+configure_interfaces_in_cml:
+  stage: test
+  image: python:3.13
+  needs: ['deploy_cml']
+  variables:
+    ANSIBLE_HOST_KEY_CHECKING: "False"
+    ANSIBLE_PARAMIKO_HOST_KEY_AUTO_ADD: "True"
+  before_script:
+    - pip install --no-cache-dir ansible ansible-pylibssh
+  script:
+    - echo "Configuring interfaces in CML lab..."
+    - ansible-playbook -i $TEST_DIR/inventory.yml manage_interfaces.yml
+  
+verify_interfaces_connectivity_in_cml:
+  stage: test
+  image: python:3.13
+  needs: ['configure_interfaces_in_cml']
+  before_script:
+    - pip install --no-cache-dir pyats[full]
+  script:
+    - echo "Verifying interface connectivity in CML Lab..."
+    - python3 verify_interfaces_connectivity.py interfaces.csv $TEST_DIR/testbed.yml
+
+cleanup_cml:
+  stage: test
+  image: python:3.13
+  needs: ["verify_interfaces_connectivity_in_cml"]
+  # needs: ["configure_interfaces_in_cml"]
+  before_script:
+    - pip install --no-cache-dir virl2-client
+  script:
+    - echo "Remove lab from CML..."
+    - cd $TEST_DIR
+    - python3 cml_manage_topology.py down
+
+deploy_to_production_devices:
+  stage: deploy
+  image: python:3.13
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  variables:
+    ANSIBLE_HOST_KEY_CHECKING: "False"
+    ANSIBLE_PARAMIKO_HOST_KEY_AUTO_ADD: "True"
+  before_script:
+    - pip install ansible[all] paramiko
+  script:
+    - echo "Configuring interfaces on production devices..."
+    - ansible-playbook manage_interfaces.yml -i $PRODUCTION_DIR/inventory.yml

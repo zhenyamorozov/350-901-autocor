@@ -1,0 +1,7 @@
+device,interface,description,ip_address
+R1,GigabitEthernet2,SERVERS,192.168.10.1/24
+R1,GigabitEthernet3,ENGINEERING,172.16.20.1/24
+R2,GigabitEthernet2,SERVERS,192.168.10.2/24
+R2,GigabitEthernet3,ENGINEERING,172.16.20.2/24
+R3,GigabitEthernet2,SERVERS,192.168.10.3/24
+R3,GigabitEthernet3,ENGINEERING,172.16.20.3/24

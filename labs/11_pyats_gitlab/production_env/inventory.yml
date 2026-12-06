@@ -1,0 +1,15 @@
+all:
+  children:
+    routers:
+      hosts:
+        R1:
+          ansible_host: 10.1.1.103
+        R2:
+          ansible_host: 10.1.1.104
+        R3:
+          ansible_host: 10.1.1.105
+      vars:
+        ansible_network_os: ios
+        ansible_connection: network_cli
+        ansible_user: cisco
+        ansible_password: cisco
