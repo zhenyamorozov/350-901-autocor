@@ -1,0 +1,4 @@
+--- working/config_ios_R1_ops.txt
++++ broken/config_ios_R1_ops.txt
++Current configuration : 6225 bytes:
+-Current configuration : 6216 bytes:

@@ -1,0 +1,282 @@
+{
+  "_exclude": [
+    "in_discards",
+    "in_octets",
+    "in_pkts",
+    "last_clear",
+    "out_octets",
+    "out_pkts",
+    "in_rate",
+    "out_rate",
+    "in_errors",
+    "in_crc_errors",
+    "in_rate_pkts",
+    "out_rate_pkts",
+    "in_broadcast_pkts",
+    "out_broadcast_pkts",
+    "in_multicast_pkts",
+    "out_multicast_pkts",
+    "in_unicast_pkts",
+    "out_unicast_pkts",
+    "last_change",
+    "mac_address",
+    "phys_address",
+    "((t|T)unnel.*)",
+    "(Null.*)",
+    "chars_out",
+    "chars_in",
+    "pkts_out",
+    "pkts_in",
+    "mgmt0"
+  ],
+  "attributes": null,
+  "commands": null,
+  "connections": null,
+  "context_manager": {},
+  "info": {
+    "GigabitEthernet1": {
+      "accounting": {
+        "arp": {
+          "chars_in": 2940,
+          "chars_out": 240,
+          "pkts_in": 49,
+          "pkts_out": 4
+        },
+        "ip": {
+          "chars_in": 144652,
+          "chars_out": 182260,
+          "pkts_in": 1502,
+          "pkts_out": 1002
+        },
+        "ipv6": {
+          "chars_in": 1080,
+          "chars_out": 0,
+          "pkts_in": 12,
+          "pkts_out": 0
+        },
+        "other": {
+          "chars_in": 4560,
+          "chars_out": 240,
+          "pkts_in": 76,
+          "pkts_out": 4
+        }
+      },
+      "auto_negotiate": true,
+      "bandwidth": 1000000,
+      "counters": {
+        "in_broadcast_pkts": 0,
+        "in_crc_errors": 0,
+        "in_errors": 0,
+        "in_mac_pause_frames": 0,
+        "in_multicast_pkts": 0,
+        "in_octets": 151184,
+        "in_pkts": 1605,
+        "last_clear": "never",
+        "out_broadcast_pkts": 0,
+        "out_errors": 0,
+        "out_mac_pause_frames": 0,
+        "out_multicast_pkts": 0,
+        "out_octets": 182500,
+        "out_pkts": 1006,
+        "rate": {
+          "in_rate": 1000,
+          "in_rate_pkts": 1,
+          "load_interval": 300,
+          "out_rate": 1000,
+          "out_rate_pkts": 1
+        }
+      },
+      "delay": 10,
+      "description": "MGMT",
+      "duplex_mode": "full",
+      "enabled": true,
+      "encapsulation": {
+        "encapsulation": "arpa"
+      },
+      "flow_control": {
+        "receive": false,
+        "send": false
+      },
+      "ipv4": {
+        "10.0.0.104/24": {
+          "ip": "10.0.0.104",
+          "prefix_length": "24",
+          "secondary": false
+        }
+      },
+      "mac_address": "000c.2962.88d7",
+      "mtu": 1500,
+      "oper_status": "up",
+      "phys_address": "000c.2962.88d7",
+      "port_channel": {
+        "port_channel_member": false
+      },
+      "port_speed": "1000mbps",
+      "switchport_enable": false,
+      "type": "vNIC"
+    },
+    "GigabitEthernet2": {
+      "accounting": {
+        "arp": {
+          "chars_in": 2940,
+          "chars_out": 180,
+          "pkts_in": 49,
+          "pkts_out": 3
+        },
+        "ip": {
+          "chars_in": 40746,
+          "chars_out": 20348,
+          "pkts_in": 355,
+          "pkts_out": 176
+        },
+        "ipv6": {
+          "chars_in": 1080,
+          "chars_out": 0,
+          "pkts_in": 12,
+          "pkts_out": 0
+        },
+        "other": {
+          "chars_in": 4560,
+          "chars_out": 180,
+          "pkts_in": 76,
+          "pkts_out": 3
+        }
+      },
+      "auto_negotiate": true,
+      "bandwidth": 1000000,
+      "counters": {
+        "in_broadcast_pkts": 0,
+        "in_crc_errors": 0,
+        "in_errors": 0,
+        "in_mac_pause_frames": 0,
+        "in_multicast_pkts": 0,
+        "in_octets": 47216,
+        "in_pkts": 456,
+        "last_clear": "never",
+        "out_broadcast_pkts": 0,
+        "out_errors": 0,
+        "out_mac_pause_frames": 0,
+        "out_multicast_pkts": 0,
+        "out_octets": 20410,
+        "out_pkts": 178,
+        "rate": {
+          "in_rate": 0,
+          "in_rate_pkts": 0,
+          "load_interval": 300,
+          "out_rate": 0,
+          "out_rate_pkts": 0
+        }
+      },
+      "delay": 10,
+      "description": "SERVERS",
+      "duplex_mode": "full",
+      "enabled": true,
+      "encapsulation": {
+        "encapsulation": "arpa"
+      },
+      "flow_control": {
+        "receive": false,
+        "send": false
+      },
+      "ipv4": {
+        "192.168.10.2/24": {
+          "ip": "192.168.10.2",
+          "prefix_length": "24",
+          "secondary": false
+        }
+      },
+      "mac_address": "000c.2962.88e1",
+      "mtu": 1500,
+      "oper_status": "up",
+      "phys_address": "000c.2962.88e1",
+      "port_channel": {
+        "port_channel_member": false
+      },
+      "port_speed": "1000mbps",
+      "switchport_enable": false,
+      "type": "vNIC"
+    },
+    "GigabitEthernet3": {
+      "accounting": {
+        "arp": {
+          "chars_in": 2940,
+          "chars_out": 60,
+          "pkts_in": 49,
+          "pkts_out": 1
+        },
+        "ip": {
+          "chars_in": 59356,
+          "chars_out": 0,
+          "pkts_in": 512,
+          "pkts_out": 0
+        },
+        "ipv6": {
+          "chars_in": 1080,
+          "chars_out": 0,
+          "pkts_in": 12,
+          "pkts_out": 0
+        },
+        "other": {
+          "chars_in": 4560,
+          "chars_out": 60,
+          "pkts_in": 76,
+          "pkts_out": 1
+        }
+      },
+      "auto_negotiate": true,
+      "bandwidth": 1000000,
+      "counters": {
+        "in_broadcast_pkts": 0,
+        "in_crc_errors": 0,
+        "in_errors": 0,
+        "in_mac_pause_frames": 0,
+        "in_multicast_pkts": 0,
+        "in_octets": 65528,
+        "in_pkts": 609,
+        "last_clear": "never",
+        "out_broadcast_pkts": 0,
+        "out_errors": 0,
+        "out_mac_pause_frames": 0,
+        "out_multicast_pkts": 0,
+        "out_octets": 60,
+        "out_pkts": 1,
+        "rate": {
+          "in_rate": 0,
+          "in_rate_pkts": 0,
+          "load_interval": 300,
+          "out_rate": 0,
+          "out_rate_pkts": 0
+        }
+      },
+      "delay": 10,
+      "description": "ENGINEERING",
+      "duplex_mode": "full",
+      "enabled": true,
+      "encapsulation": {
+        "encapsulation": "arpa"
+      },
+      "flow_control": {
+        "receive": false,
+        "send": false
+      },
+      "ipv4": {
+        "172.16.20.2/24": {
+          "ip": "172.16.20.2",
+          "prefix_length": "24",
+          "secondary": false
+        }
+      },
+      "mac_address": "000c.2962.88eb",
+      "mtu": 1500,
+      "oper_status": "up",
+      "phys_address": "000c.2962.88eb",
+      "port_channel": {
+        "port_channel_member": false
+      },
+      "port_speed": "1000mbps",
+      "switchport_enable": false,
+      "type": "vNIC"
+    }
+  },
+  "raw_data": false
+}
