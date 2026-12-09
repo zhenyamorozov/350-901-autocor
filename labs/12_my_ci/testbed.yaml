@@ -1,0 +1,40 @@
+testbed:
+  name: My_testbed
+  credentials:
+    default:
+      password: cisco
+      username: cisco
+    enable:
+      password: cisco
+
+devices:
+  R1:
+    connections:
+      cli:
+        ip: 10.10.10.101
+        protocol: ssh
+        ssh_options: >-
+          -o HostKeyAlgorithms=+ssh-rsa
+          -o KexAlgorithms=+diffie-hellman-group14-sha1
+    os: ios
+    type: ios
+  R2:
+    connections:
+      cli:
+        ip: 10.10.10.102
+        protocol: ssh
+        ssh_options: >-
+          -o HostKeyAlgorithms=+ssh-rsa
+          -o KexAlgorithms=+diffie-hellman-group14-sha1
+    os: ios
+    type: ios
+  R3:
+    connections:
+      cli:
+        ip: 10.10.10.103
+        protocol: ssh
+        ssh_options: >-
+          -o HostKeyAlgorithms=+ssh-rsa
+          -o KexAlgorithms=+diffie-hellman-group14-sha1
+    os: ios
+    type: ios

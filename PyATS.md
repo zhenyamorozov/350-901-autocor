@@ -29,9 +29,9 @@ pip install "pyats[full]"
 # pyATS commands
 
 Typical workflow:
-* Preparation - testbed setup from NetBox, Excel, Catalyst Center.
+* Preparation - testbed setup from NetBox, Excel, Catalyst Center or `interactive`.
    `pyats create testbed <source> --output testbed.yaml`
-   `pyats validate tstbed testbed.yaml` - validate syntax
+   `pyats validate testbed testbed.yaml` - validate syntax
 * Exploration and ad-hoc parsing
   `pyats parse "show ip route" --testbed-file testbed.yaml --devices <name>`
   Quickly connect to device, runs command, prints structured JSON-like (python dictionary) output.
@@ -169,7 +169,7 @@ The order of redirects is important.
 
 Run:
 ``` sh
-pyats run job change_valication_job.py --testbed-file devices.yaml
+pyats run job change_validation_job.py --testbed-file devices.yaml
 ```
 Job file must define `main(runtime)` that calls AEtest runner with one or more test scripts:
 ``` python

@@ -1,0 +1,25 @@
+stub_network_interfaces:
+  - router: R1
+    interface: Loopback101
+    description: Stub network 101
+    ip_address: 10.100.101.1/24
+  - router: R1
+    interface: Loopback102
+    description: Stub network 102
+    ip_address: 10.100.102.1/24
+  - router: R2
+    interface: Loopback101
+    description: Stub network 101
+    ip_address: 10.100.101.2/24
+  - router: R2
+    interface: Loopback102
+    description: Stub network 102
+    ip_address: 10.100.102.2/24
+  - router: R3
+    interface: Loopback101
+    description: Stub network 101
+    ip_address: 10.100.101.3/24
+  - router: R3
+    interface: Loopback102
+    description: Stub network 102
+    ip_address: 10.100.102.3/24

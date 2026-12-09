@@ -1,0 +1,76 @@
+image: python:3.12
+stages:
+  - validate
+  - test
+  - deploy
+
+variables:
+  TEST_INVENTORY: "test-inventory.yaml"
+  PROD_INVENTORY: "prod-inventory.yaml"
+  # Env vars: CML_URL, CML_USER, CML_PASS, CML_LAB_FILE, CML_LAB_NAME
+
+# Hidden job (not visible to CI). Common setting to quickly enable/disable debugging.
+.debug_settings:
+  # makes all jobs start manual
+  # when: manual
+  variables:
+    DEBUG_MODE: "false"
+
+
+cml_create_network:
+  extends: .debug_settings
+  stage: test
+  image: python:3.12
+  before_script:
+    - pip install --no-cache-dir virl2-client python-dotenv
+  script:
+    - echo "Deploying testbed lab in CML..."
+    - python -u cml_network.py up
+  
+
+ansible_apply_configuration:
+  extends: .debug_settings
+  stage: test
+  image: ghcr.io/ansible-community/community-ee-base:latest
+  needs: ["cml_create_network"]
+  variables:
+    ANSIBLE_HOST_KEY_CHECKING: "False"
+  before_script:
+    # - apk add --no-cache py3-pip
+    # - pip --version
+    - pip install --no-cache-dir ansible-pylibssh netaddr jmespath
+    - ansible-galaxy collection install community.general cisco.ios
+    - mkdir -p ~/.ssh
+    - |
+      cat <<EOF >> ~/.ssh/config
+      Host *
+          KexAlgorithms +diffie-hellman-group14-sha1
+          HostKeyAlgorithms +ssh-rsa
+          PubkeyAcceptedAlgorithms +ssh-rsa
+      EOF
+    - chmod 600 ~/.ssh/config
+  script:
+    - echo "Applying configuration in CML..."
+    - ansible-playbook -i $TEST_INVENTORY manage_interfaces.yaml
+
+pyats_test_configuration:
+  extends: .debug_settings
+  stage: test
+  image: python:3.12
+  needs: ["ansible_apply_configuration"]
+  before_script:
+    - pip install --no-cache-dir pyats[full]
+  script:
+    - echo "Running pyATS tests on CML"
+    - pyats run job pyats-aetest.py --testbed-file testbed.yaml
+
+cml_remove_network:
+  extends: .debug_settings
+  stage: test
+  image: python:3.12
+  needs: ["pyats_test_configuration"]
+  before_script:
+    - pip install --no-cache-dir virl2-client python-dotenv
+  script:
+    - echo "Removing testbed lab in CML..."
+    - python -u cml_network.py down

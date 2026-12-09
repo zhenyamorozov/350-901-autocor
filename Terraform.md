@@ -311,6 +311,7 @@ Workflow:
 	* desired configuration
 	* current recorded state
 	* actual resources in the infrastructure
+  When using `-detailed-exitcode`, exit code 0 = no changes, 1 = error, 2 = changes present.
 * `terraform apply` - update the infrastructure
 * `terraform destroy` - remove infrastructure previously created
 

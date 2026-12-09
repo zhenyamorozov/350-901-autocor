@@ -1,0 +1,19 @@
+all:
+  children:
+    routers:
+      hosts:
+        R1:
+          ansible_host: 10.10.10.101
+        R2:
+          ansible_host: 10.10.10.102
+        R3:
+          ansible_host: 10.10.10.103
+      vars:
+        ansible_network_os: ios
+        ansible_connection: network_cli
+        ansible_user: cisco
+        ansible_password: cisco
+        ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no"
+        ansible_paramiko_host_key_checking: false
+        ansible_libssh_host_key_checking: false
+

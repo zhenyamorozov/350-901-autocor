@@ -1,0 +1,70 @@
+---
+- name: Configure interfaces and routing
+  hosts: routers
+  gather_facts: no
+
+  vars_files:
+    - stub-networks.yaml
+  vars:
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no"
+    ansible_paramiko_host_key_checking: False
+    ANSIBLE_HOST_KEY_CHECKING: "False"
+
+  tasks:
+    - name: Configure stub network interfaces
+      cisco.ios.ios_interfaces:
+        config: >-
+          {{ 
+            stub_network_interfaces 
+            | json_query('[?router==`' + inventory_hostname + '`]
+            .{
+              name: interface, 
+              description: description,
+              enabled: `yes`
+            }') 
+          }}
+        state: merged
+
+    - name: Configure stub network interfaces IP addresses
+      cisco.ios.ios_l3_interfaces:
+        config: >-
+          {{ 
+            stub_network_interfaces 
+            | json_query('[?router==`' + inventory_hostname + '`]
+            .{
+              name: interface,
+              ipv4: [{
+                address: ip_address
+              }]
+            }') 
+          }}
+
+    - name: Configure OSPF routing for core network
+      cisco.ios.ospfv2:
+        config:
+          processes:
+            - process_id: 1
+              network:
+                - address: 10.10.10.0
+                  wildcard_bits: 0.0.0.255
+                  area: 0
+        state: merged
+
+    - name: Prepare OSPF config for stub networks
+      set_fact:
+        ospf_networks: "{{ ospf_networks | default([]) + [entry] }}"
+      vars:
+        entry:
+          address: "{{ item.ip_address | ansible.utils.ipaddr('network') }}"
+          wildcard_bits: "{{ item.ip_address | ansible.utils.ipaddr('wildcard') }}"
+          area: 0
+      loop: "{{ stub_network_interfaces }}"
+      when: item.router == inventory_hostname
+
+    - name: Configure OSPF routing for stub networks
+      cisco.ios.ospfv2:
+        config:
+          processes:
+            - process_id: 1
+              network: "{{ ospf_networks }}"
+        state: merged
