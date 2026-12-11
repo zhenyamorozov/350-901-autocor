@@ -44,13 +44,14 @@ ansible-doc cisco.ios.ios_bgp_global
 * `delegate_to` - execute the task on a host different from the current one (e.g. update an external database).
 * `tags` - labels the tesk so you can run a subset of playbook: `ansible-playbook site.yaml --tags "security"`.
 * `set_fact` - create a new variable on the fly.
+* `ignore_errors: yes` - ignore task errors (exit code 0).
+* `failed_when` - define custom failure conditions.
 
 Task execution order:
 1. `pre_tasks`
 2. `roles`
 3. `tasks`
 4. `post_tasks`
-
 
 # Variables
 Variables are defined in:
@@ -185,6 +186,27 @@ Use roles to define and reuse common configuration tasks applied to devices. Thi
 ```
 
 Roles can be shared in Git or in the Ansible community.
+
+# Debugging
+Debug module, use `msg` or `var`:
+``` yaml
+- name: Show progress
+  debug:
+    msg: "Starting configuration for {{ inventory_name }}"
+```
+
+Register + debug:
+``` yaml
+- name: Check interface status
+  cisco.ios.ios_command:
+    commands:
+      - show ip interface brief
+  register: interface_output
+  
+- name: Display captured output
+  debug:
+    var: interface_output.stdout_lines
+```
 
 # Jinja2
 
