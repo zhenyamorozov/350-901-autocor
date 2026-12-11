@@ -85,7 +85,7 @@ Post-deployment:
 Ansible - run playbooks in dry-run (`--check`) mode with displayed diff (`--diff`) and fail the job is anything would change:
 ``` bash
 ansible-playbook -i inventory enforce_acl.yml --check --diff | tee /tmp/ans.out
-grep -Eq "chnaged=([1-9][0-9]*)" /tmp/ans.out && { echo "Drift detected"; exit 2;} || exit 0
+grep -Eq "changed=([1-9][0-9]*)" /tmp/ans.out && { echo "Drift detected"; exit 2;} || exit 0
 ```
 
 Terraform - use **plan** with detailed exit codes:
