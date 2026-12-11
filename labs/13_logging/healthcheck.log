@@ -1,0 +1,210 @@
+2026-12-11 19:17:08,327 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:17:09,071 - healthcheck - DEBUG - Reponse from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:17:09,081 - healthcheck - INFO - 
+2026-12-11 19:17:09,081 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:17:09,811 - healthcheck - DEBUG - Reponse from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:17:09,822 - healthcheck - INFO - 
+2026-12-11 19:17:09,822 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:20:53,160 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:20:53,903 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:20:53,914 - healthcheck - INFO - 
+2026-12-11 19:20:53,914 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:20:54,646 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:20:54,656 - healthcheck - INFO - 
+2026-12-11 19:20:54,657 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:24:08,501 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:24:09,241 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:24:09,254 - healthcheck - INFO - 
+2026-12-11 19:24:09,254 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:24:09,989 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:24:10,000 - healthcheck - INFO - 
+2026-12-11 19:24:10,000 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:31:33,537 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:31:34,282 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:31:34,293 - healthcheck - INFO - 
+2026-12-11 19:31:34,293 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:31:35,030 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:31:35,041 - healthcheck - INFO - 
+2026-12-11 19:31:35,041 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:33:00,308 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:33:01,037 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:33:01,048 - healthcheck - INFO - 
+2026-12-11 19:33:01,048 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:33:01,773 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:33:01,784 - healthcheck - INFO - 
+2026-12-11 19:33:01,784 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:33:04,858 - healthcheck - INFO - 
+2026-12-11 19:33:04,859 - healthcheck - INFO - Health check complete
+2026-12-11 19:34:57,909 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 19:34:58,651 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:34:58,661 - healthcheck - INFO - 
+2026-12-11 19:34:58,662 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 19:34:59,399 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 19:34:59,409 - healthcheck - INFO - 
+2026-12-11 19:34:59,409 - healthcheck - DEBUG - Connecting to 10.0.0.106
+2026-12-11 19:35:02,488 - healthcheck - ERROR - Connection timeout: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 10.0.0.106:22
+
+
+2026-12-11 19:35:02,489 - healthcheck - INFO - 
+2026-12-11 19:35:02,489 - healthcheck - INFO - Health check complete
+2026-12-11 20:12:45,408 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:12:46,160 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:12:46,171 - healthcheck - INFO - 
+2026-12-11 20:12:46,171 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 20:12:46,918 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:12:46,929 - healthcheck - INFO - 
+2026-12-11 20:12:46,929 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 20:12:47,727 - healthcheck - DEBUG - Response from 10.0.0.105:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:12:47,738 - healthcheck - INFO - 
+2026-12-11 20:12:47,740 - healthcheck - INFO - Health check complete
+2026-12-11 20:52:13,445 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:52:14,191 - healthcheck - DEBUG - Response from 10.0.0.103:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.103      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:52:14,204 - healthcheck - INFO - 
+2026-12-11 20:52:14,205 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 20:52:14,946 - healthcheck - DEBUG - Response from 10.0.0.104:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.104      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:52:14,957 - healthcheck - INFO - 
+2026-12-11 20:52:14,957 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 20:52:15,699 - healthcheck - DEBUG - Response from 10.0.0.105:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.105      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:52:15,709 - healthcheck - INFO - 
+2026-12-11 20:52:15,709 - healthcheck - INFO - Health check complete
+2026-12-11 20:54:09,212 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:57:04,679 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:57:05,410 - healthcheck - DEBUG - Response from 10.0.0.103:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.103      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:57:05,421 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 20:57:06,164 - healthcheck - DEBUG - Response from 10.0.0.104:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.104      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:57:06,174 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 20:57:06,905 - healthcheck - DEBUG - Response from 10.0.0.105:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.105      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 20:57:06,916 - healthcheck - INFO - Health check complete
+2026-12-11 20:57:27,657 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:57:28,394 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:28,405 - healthcheck - WARNING - Device 10.0.0.103 returned odd output
+2026-12-11 20:57:28,405 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 20:57:29,155 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:29,166 - healthcheck - WARNING - Device 10.0.0.104 returned odd output
+2026-12-11 20:57:29,166 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 20:57:29,899 - healthcheck - DEBUG - Response from 10.0.0.105:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:29,910 - healthcheck - WARNING - Device 10.0.0.105 returned odd output
+2026-12-11 20:57:29,910 - healthcheck - INFO - Health check complete
+2026-12-11 20:57:57,384 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 20:57:58,124 - healthcheck - DEBUG - Response from 10.0.0.103:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:58,135 - healthcheck - WARNING - Device 10.0.0.103 returned odd output
+2026-12-11 20:57:58,136 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 20:57:58,862 - healthcheck - DEBUG - Response from 10.0.0.104:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:58,873 - healthcheck - WARNING - Device 10.0.0.104 returned odd output
+2026-12-11 20:57:58,873 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 20:57:59,620 - healthcheck - DEBUG - Response from 10.0.0.105:
+                    ^
+% Invalid input detected at '^' marker.
+
+2026-12-11 20:57:59,631 - healthcheck - WARNING - Device 10.0.0.105 returned odd output
+2026-12-11 20:57:59,631 - healthcheck - INFO - Health check complete
+2026-12-11 21:01:15,943 - healthcheck - DEBUG - Connecting to 10.0.0.103
+2026-12-11 21:01:16,686 - healthcheck - DEBUG - Response from 10.0.0.103:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.103      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 21:01:16,697 - healthcheck - DEBUG - Connecting to 10.0.0.104
+2026-12-11 21:01:17,444 - healthcheck - DEBUG - Response from 10.0.0.104:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.104      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 21:01:17,455 - healthcheck - DEBUG - Connecting to 10.0.0.105
+2026-12-11 21:01:18,196 - healthcheck - DEBUG - Response from 10.0.0.105:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.105      YES NVRAM  up                    up      
+GigabitEthernet2       unassigned      YES NVRAM  administratively down down    
+GigabitEthernet3       unassigned      YES NVRAM  administratively down down    
+2026-12-11 21:01:18,207 - healthcheck - INFO - Health check complete
