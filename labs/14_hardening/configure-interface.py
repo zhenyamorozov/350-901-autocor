@@ -1,10 +1,14 @@
 import sys
+import os
 import logging
 import re
 import ipaddress
+import dotenv
 from netmiko import ConnectHandler
 
 logging.basicConfig(level=logging.DEBUG)
+
+dotenv.load_dotenv(dotenv_path='.env.sample', override=True)
 
 def validate_ip_address(ip: str) -> str:
     try:
@@ -42,9 +46,14 @@ except ValueError as ex:
     logging.error(f'Input validation failed: {ex}')
     raise SystemExit(2)
 
-# Hardcoded credentials (insecure)
-USERNAME = "admin"
-PASSWORD = "Cisco123"
+# FIXED: Hardcoded credentials (insecure)
+USERNAME = os.getenv('NET_USERNAME')
+PASSWORD = os.getenv('NET_PASSWORD')
+
+for var in (USERNAME, PASSWORD):
+    if not var:
+        logging.error('Missing reuired environment variable')
+        raise SystemExit(1)
 
 device = {
     "device_type": "cisco_ios",
@@ -53,7 +62,7 @@ device = {
     "password": PASSWORD,
 }
 
-# Leaks credentials into logs
+# FIXED: Leaks credentials into logs
 logging.debug(f"Connecting to device: {device}")
 
 try:
