@@ -1,0 +1,75 @@
+import sys
+import logging
+import re
+import ipaddress
+from netmiko import ConnectHandler
+
+logging.basicConfig(level=logging.DEBUG)
+
+def validate_ip_address(ip: str) -> str:
+    try:
+        ipaddress.ip_address(ip)
+        return ip
+    except ValueError:
+        raise ValueError(f'Invalid IP address: {ip}')
+
+def validate_subnet_mask(mask: str) -> str:
+    try:
+        if '.' not in mask:
+            raise ValueError('Not a valid dotted-decimal IPv4 subnet mask')
+        _ = ipaddress.IPv4Network(f'0.0.0.0/{mask}')
+        return mask
+    except ValueError:
+        raise ValueError(f'Invalid subnet mask: {mask}')
+
+def validate_interface(interface: str) -> str:
+    IF_PATTERN = re.compile(r'^[A-Za-z]+[\d/]+$')
+    if not IF_PATTERN.match(interface):
+        raise ValueError(f'Invalid interface name: {interface}')
+    return interface
+
+
+try:
+    # Read user input (no validation)
+    device_ip = validate_ip_address(sys.argv[1])
+    interface = validate_interface(sys.argv[2])
+    interface_ip = validate_ip_address(sys.argv[3])
+    subnet_mask = validate_subnet_mask(sys.argv[4])
+except IndexError:
+    logging.error('Usage: python configure-interface.py <device_ip> <interface> <interface_ip> <subnet_mask>')
+    raise SystemExit(2)
+except ValueError as ex:
+    logging.error(f'Input validation failed: {ex}')
+    raise SystemExit(2)
+
+# Hardcoded credentials (insecure)
+USERNAME = "admin"
+PASSWORD = "Cisco123"
+
+device = {
+    "device_type": "cisco_ios",
+    "host": device_ip,
+    "username": USERNAME,
+    "password": PASSWORD,
+}
+
+# Leaks credentials into logs
+logging.debug(f"Connecting to device: {device}")
+
+try:
+    connection = ConnectHandler(**device)
+
+    commands = [
+        f"interface {interface}",
+        f"ip address {interface_ip} {subnet_mask}",
+        "no shutdown",
+    ]
+
+    output = connection.send_config_set(commands)
+    logging.info(f"Device response:\n{output}")
+
+    connection.disconnect()
+
+except Exception as e:
+    # Raw exception logging
+    logging.error(f"Failed to configure device: {e}")
