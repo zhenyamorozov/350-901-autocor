@@ -6,7 +6,8 @@ import ipaddress
 import dotenv
 from netmiko import ConnectHandler
 
-logging.basicConfig(level=logging.DEBUG)
+# logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 
 dotenv.load_dotenv(dotenv_path='.env.sample', override=True)
 
@@ -63,7 +64,7 @@ device = {
 }
 
 # FIXED: Leaks credentials into logs
-logging.debug(f"Connecting to device: {device}")
+logging.info(f"Connecting to device: {device_ip}")
 
 try:
     connection = ConnectHandler(**device)
@@ -75,10 +76,11 @@ try:
     ]
 
     output = connection.send_config_set(commands)
-    logging.info(f"Device response:\n{output}")
+    # logging.info(f"Device response:\n{output}")
+    logging.info(f'Applied IP address {interface_ip} {subnet_mask} to device {device_ip}, interface {interface}')
 
     connection.disconnect()
 
-except Exception as e:
-    # Raw exception logging
-    logging.error(f"Failed to configure device: {e}")
+except Exception as ex:
+    # FIXED: Raw exception logging
+    logging.error(f"Failed to configure device {device_ip}. Check parameters and creds.")
