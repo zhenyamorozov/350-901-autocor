@@ -3,8 +3,8 @@ testbed:
 
   credentials:
     default:
-      username: "%ENV{DEVICE_USERNAME}"
-      password: "%ENV{DEVICE_PASSWORD}"
+      username: "%ENV{PYATS_USERNAME}"
+      password: "%ENV{PYATS_PASSWORD}"
 
 devices:
   R1:

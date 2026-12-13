@@ -20,6 +20,10 @@ services:
     environment:
       - PYATS_USERNAME=${DEVICE_USERNAME}
       - PYATS_PASSWORD=${DEVICE_PASSWORD}
-    # command: sh -c "pip install pyats[full] && /bin/bash"
+    healthcheck:
+      test: ["CMD", "pyats", "version"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
     stdin_open: true
     tty: true
