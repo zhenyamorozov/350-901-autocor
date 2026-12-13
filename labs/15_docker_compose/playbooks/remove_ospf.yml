@@ -1,0 +1,22 @@
+---
+- name: Remove OSPF configuration from all routers
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Disable OSPF on interfaces
+      cisco.ios.ios_ospf_interfaces:
+        config:
+          - name: GigabitEthernet2
+            address_family:
+              - afi: ipv4
+                process:
+                  id: 1
+                  area_id: 0
+        state: deleted
+
+    - name: Remove OSPF process
+      cisco.ios.ios_ospfv2:
+        config:
+          processes:
+            - process_id: 1
+        state: deleted

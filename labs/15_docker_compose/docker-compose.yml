@@ -1,0 +1,19 @@
+services:
+  ansible:
+    build:
+      context: .
+      # dockerfile: Dockerfile
+    volumes:
+      - ./playbooks:/project/playbooks
+    working_dir: /project/playbooks
+    stdin_open: true
+    tty: true
+
+  pyats:
+    image: ciscotestautomation/pyats:latest
+    volumes:
+      - ./testbed:/project/testbed
+    working_dir: /project/testbed
+    # command: sh -c "pip install pyats[full] && /bin/bash"
+    stdin_open: true
+    tty: true
