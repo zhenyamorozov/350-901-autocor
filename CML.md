@@ -6,9 +6,9 @@ Ways to build topologies in CML:
 
 Typical pipeline with CML:
 1. Build stage
-2. Prevalidation stage - check syntax and semantics
+2. Pre-validation stage - check syntax and semantics
 3. Deploy stage - push to CML with Ansible, Terraform, python
-4. Postvalidation stage - test with pings, inspecting routing tables, traffic paths
+4. Post-validation stage - test with pings, inspecting routing tables, traffic paths
 5. Production stage - push to live network
 
 REST API swagger documentation in CML: Tools > API Documentation

@@ -59,7 +59,14 @@ Inventory, stores device connection information. Can group devices.
 ``` yaml
 testbed:
   name: RetailStoreNetwork
-  
+  # Global creds, can override per device
+  credentials:
+    default:
+	  username: admin
+	  password: "%ENV{DEVICE_PASSWORD}"  # get value from env var
+    enable:
+	  password: StoreNet2024
+
 devices:
   Store001-Router:
     type: iosxe
