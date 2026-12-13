@@ -27,7 +27,7 @@ docker run --rm -v $(pwd):/workspace -w /workspace \
 ```
 Create shell alias:
 ``` sh
-alias tf='docker run --rm -v .:/workspace -w /workspace hashicorp/terraforn:1.6'
+alias tf='docker run --rm -v .:/workspace -w /workspace hashicorp/terraform:1.6'
 
 tf init
 tf plan
@@ -83,3 +83,21 @@ docker run -it --rm --net my-network nicolaka/netshoot
 * `-v local_dir:container_dir` (volume mount) mount local directory into the container (read/write)
 * `-w` - set working directory inside the container
 * `--net container:<name|id>` -  attach to an existing container network stack as a side-car
+
+# Dockerfile
+
+Setup ad base:
+* `FROM`- base image
+* `WORKDIR` - sets working directory for subsequent `RUN`, `CMD`, `ENTRYPOINT`, `COPY`, `ADD`
+* `USER` - switch the user that will run subsequent commands and the final container
+
+Adding content and installing:
+* `COPY` - copy from local to container
+* `ADD` - similar to `COPY` but can also download files from URLs or extract `.tar.gz`
+* `RUN` - execute a command **during the build process**
+
+Execution:
+* `CMD ["python", "main.py"]` - provides what runs in container by default (overridable by `docker run image <command>`)
+* `ENTRYPOINT  ["python", "main.py"]` - harder to override, `docker run` arguments are appended, not replace
+* `ENV` - set env vars
+* `EXPOSE 80` - for documentation purpose only, shows what port the application inside the container is listening to.

@@ -194,7 +194,7 @@ working_dir: /automation
 
 Commands and entrypoints:
 ``` yaml
-command: python /scripts/validate_network.py  # override default command
+command: ["python", "/scripts/validate_network.py"]  # override default command
 
 command: tail -f /dev/null  # keep container running for interactive use
 
@@ -242,7 +242,8 @@ netbox:
 ```
 
 Networks:
-* External networks - bind internal network `lab-network` to the existing `clab-topology-mgmt`:
+* External networks - Docker does not create a new network, but connects container to the existing one.
+  Bind internal network `lab-network` to the existing `clab-topology-mgmt`:
   ``` yaml
   networks:
     lab-network:
@@ -288,7 +289,7 @@ volumes:
     name: existing-volume
 ```
 
-Manage secrets:
+Env vars:
 Docker Compose automatically reads the `.env` file.
 Reference variables:
 ``` yaml
@@ -296,7 +297,14 @@ environment:
   POSTGRES_PASSWORD: ${DB_PASSWORD}
 ```
 
-Profiles - start subsets of services. For example, start with the `monitoring` profile:
+Secret values are mounted as files inside the container (more secure than `.env`):
+``` yaml
+secret:
+  db_password:
+    file: ./secrets/db_password
+```
+
+Profiles - start subsets of services. Any service marked with a profile is ignored by default. For example, start with the `monitoring` profile:
 ``` yaml
 services:
   netbox:
