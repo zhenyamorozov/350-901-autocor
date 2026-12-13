@@ -299,7 +299,7 @@ environment:
 
 Secret values are mounted as files inside the container (more secure than `.env`):
 ``` yaml
-secret:
+secrets:
   db_password:
     file: ./secrets/db_password
 ```
