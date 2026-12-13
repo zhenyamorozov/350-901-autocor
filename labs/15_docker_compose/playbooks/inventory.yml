@@ -9,6 +9,7 @@ all:
   vars:
     ansible_network_os: ios
     ansible_connection: network_cli
-    ansible_user: cisco
-    ansible_password: cisco
+    # Must properly reference env vars
+    ansible_user: "{{ lookup('env', 'ANSIBLE_NET_USERNAME') }}"
+    ansible_password: "{{ lookup('env', 'ANSIBLE_NET_PASSWORD') }}"
     ansible_host_key_checking: false

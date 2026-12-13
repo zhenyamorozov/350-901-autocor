@@ -6,6 +6,9 @@ services:
     volumes:
       - ./playbooks:/project/playbooks
     working_dir: /project/playbooks
+    environment:
+      - ANSIBLE_NET_USERNAME=${DEVICE_USERNAME}
+      - ANSIBLE_NET_PASSWORD=${DEVICE_PASSWORD}
     stdin_open: true
     tty: true
 
@@ -14,6 +17,9 @@ services:
     volumes:
       - ./testbed:/project/testbed
     working_dir: /project/testbed
+    environment:
+      - PYATS_USERNAME=${DEVICE_USERNAME}
+      - PYATS_PASSWORD=${DEVICE_PASSWORD}
     # command: sh -c "pip install pyats[full] && /bin/bash"
     stdin_open: true
     tty: true

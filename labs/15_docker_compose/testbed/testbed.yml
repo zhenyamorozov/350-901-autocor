@@ -1,6 +1,11 @@
 testbed:
   name: OSPF_Lab
 
+  credentials:
+    default:
+      username: "%ENV{DEVICE_USERNAME}"
+      password: "%ENV{DEVICE_PASSWORD}"
+
 devices:
   R1:
     os: iosxe
@@ -9,10 +14,6 @@ devices:
       cli:
         protocol: ssh
         ip: 10.0.0.103
-    credentials:
-      default:
-        username: cisco
-        password: cisco
 
   R2:
     os: iosxe
@@ -21,10 +22,6 @@ devices:
       cli:
         protocol: ssh
         ip: 10.0.0.104
-    credentials:
-      default:
-        username: cisco
-        password: cisco
 
   R3:
     os: iosxe
@@ -33,7 +30,4 @@ devices:
       cli:
         protocol: ssh
         ip: 10.0.0.105
-    credentials:
-      default:
-        username: cisco
-        password: cisco
+
