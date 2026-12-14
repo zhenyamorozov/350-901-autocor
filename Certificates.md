@@ -181,3 +181,47 @@ Certificate:
                 Modulus:
                     00:c3:cd:d3:fc:bd:04:53:dd:0c:20:3a:d5:88:2e:
 ```
+
+# 🧪 Deploy certificate for Cisco ISE
+
+🔓 `ise.local`
+
+Administration > Certificates > Certificate Signing Requests
+* Node: `ise`
+* Common Name (CN): `ise.local`
+* Subject Alternative Name (SAN): `ise.local`, `ise.cisco.com`, `10.1.1.30`
+
+Generate and save CSR file `.pem`: 
+```
+$ cat Downloads/ISE_CSR.pem 
+-----BEGIN CERTIFICATE REQUEST-----
+MIIFNTCCAx0CAQAwZzESMBAGA1UEAxMJaXNlLmxvY2FsMQ8wDQYDVQQLEwZNeSBM
+.....
+NKRO4E4Sq8EW7mh120oQ41wOJgevHYkjiZVseIArR0vIAiyjdHNCPRo=
+-----END CERTIFICATE REQUEST-----
+```
+
+Check pre-installed CA certificate. Confirm it is trusted by both parties:
+* ISE: Certificates > Trusted Certificates > "BusinessRootCA"
+* Chrome: chrome://settings/certificates > Authorities > "BusinessRootCA"
+
+Sign the CSR with EJBCA:
+* https://ejbca.local/ejbca/ra
+* Request New Certificate > Make New Request
+	* Certificate subtype: `SERVER`
+	* CA: `BusinessRootCA`
+	* Key-pair generation: `Provided by user`
+	* Upload or paste CSR
+	* Username: `admin`
+	* Download PEM and save as `ISE_CERT_SIGNED.pem`
+
+Import the signed cert into ISE:
+* Administration > Certificates > Certificate Signing Requests
+* Select the created CSR > Bind Certificate
+* Friendly Name: `ise-admin-portal`
+* Usage: `Admin`
+
+Server Restart:
+🔒`ise.local`
+
+
