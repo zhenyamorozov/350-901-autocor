@@ -295,6 +295,33 @@ Cannot delete configured subscription with `<delete-subscription>` or `<kill-sub
 * Buffers: Apache Kafka, RabbitMQ
 * Cisco DNAC
 
+**Telegraf** - "generalist":
+* Agent-based, lightweight, modular.
+* Inputs: massive variety of plugins
+* Outputs: almost any DB, including InfluxDB, Prometheus, Elasticsearch, Kafka.
+
+**Pipeline** - "network specialist":
+* Designed for high-scale network telemetry.
+* Inputs: gRPC, gNMI, and other streaming telemetry from devices
+* Outputs: TSDBs such as InfluxDB or Prometheus
+
+**Prometheus** - "pull-based standard":
+* Uses "pull" model (scrapes data from targets).
+* Has its own internal storage and powerful query language PronQL.
+* Inputs: scrapes `/metrics` endpoints and can use "exporters" to pull data.
+* Outputs: act as both collector and database. Can be integrated with Grafana.
+
+**Logstash** - "log processor":
+* Part of ELK stack, focused on *logs* (non-structured data), not metrics (structured data).
+* Inputs: Beats (Filebeat, Metricbeat), Syslog, sockets, HTTP.
+* Outputs: Elasticsearch, S3, other databases.
+
+**Fluentd / Fluent Bit** - "log forwarder":
+* Often used as a "sidecar" in containers
+* Ships logs to a central location
+* Inputs: logs, sockets, integrates with Kubernetes
+* Outputs: Elasticsearch, Splunk, Kafka, S3.
+
 # 🧪 Set up MDT in YANG Suite
 
 Configure publisher (WLC):
