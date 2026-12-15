@@ -1,0 +1,17 @@
+{
+  "10.0.0.103": {
+    "name": "R1",
+    "username": "cisco",
+    "password": "cisco"
+  },
+  "10.0.0.104": {
+    "name": "R2",
+    "username": "cisco",
+    "password": "cisco"
+  },
+  "10.0.0.105": {
+    "name": "R3",
+    "username": "cisco",
+    "password": "cisco"
+  }
+}
