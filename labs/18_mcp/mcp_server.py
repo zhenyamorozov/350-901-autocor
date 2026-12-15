@@ -1,9 +1,9 @@
 import json
-# from pathlib import Path
+from pathlib import Path
 from fastmcp import FastMCP
 from genie.testbed import load
 
-testbed = load('testbed.yml')
+testbed = load(str(Path(__file__).parent / 'testbed.yml'))
 
 mcp = FastMCP(
     name='Network MCP Server',
@@ -22,7 +22,7 @@ def run_command(device_name: str, command: str) -> str:
     return output
 
 @mcp.tool
-def get_version(device: str) -> dict:
+def get_version(device: str) -> str:
     '''
     Get the software version and uptime of a device.
     Use this when the user asks about a device's version, uptime, or general info.
@@ -30,7 +30,7 @@ def get_version(device: str) -> dict:
     return run_command(device, 'show version')
 
 @mcp.tool
-def get_interfaces(device:str) -> dict:
+def get_interfaces(device: str) -> dict:
     '''
     Get the status of all interfaces on a device.
     Use this when the user asks about interfaces, IPs, or link status.
