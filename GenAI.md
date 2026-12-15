@@ -14,6 +14,7 @@ Model training:
 1. Pre-training - massive datasets, months to years
 2. Fine-tuning - task-specific training, weeks to months
 3. Alignment - helpfulness, honesty, harmlessness, weeks
+  * RLHF - Reinforcement Learning from Human Feedback
 
 Four components of effective prompts:
 * **Persona**: "Act as a senior network engineer"
@@ -104,6 +105,18 @@ Command **injection vulnerabilities** - generated code may concatenate input dir
 * Unmaintained libraries - code uses abandoned packages that no longer receive security updates
 * Version conflicts - generated code suggests older versions that are not compatible with existing code
 * Transitive dependencies - the imported library has its own dependencies, creating a chain of potential vulnerabilities
+
+**IP Ownership and Legal** risks:
+* Copyright - can AI-generated code be copyrighted?
+* License contamination - LLM suggests code that was trained on GPL-licensed data, forcing your project to become open-source
+
+# Evaluation of LLM accuracy
+
+How do you evaluate "accuracy"?
+
+* Ground truth - compare AI-output with known-correct configuration
+* LLM-as-a-judge - use more powerful model to grade output
+* Regression testing - ensure that a prompt update does not break previously working automation
 
 # Testing and Code review
 

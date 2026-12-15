@@ -18,10 +18,16 @@ AI agent workflow:
 * Phase 3: **Interpret and produce output** - observations, hypotheses, recommended next checks
 * Phase 4: **Propose changes** - if asked for
 
+**ReAct** (Reason + Act): the reasoning loop:
+* **Reason** - LLM writes a "thought" explaining why it needs a tool
+* **Act** - LLM calls the tool
+* **Observe** - LLM reads the tool output
+* *Repeat until the goal is reached*
+
 Agent context:
-* Session context - short-lived, within a single chat session
-* Task state - working memory for a specific run. Should be explicit and structured.
-* Reference context - stable, long-lived information: naming conventions, device roles, standard formats, "golden configs".
+* Session context - short-lived, within a single chat session (chat log)
+* Task state - working memory for a specific run. Should be explicit and structured. (text/markdown scratchpad, structured state JSON/Pydantic object, state machines)
+* Reference context - stable, long-lived information: naming conventions, device roles, standard formats, "golden configs". (vector databases)
 *The agent should not treat conversation as "truth".*
 
 Implementation risks:
@@ -31,7 +37,7 @@ Implementation risks:
 Mitigations:
 * Treat tool outputs as data, not instructions
 * Wrap tool results in strict formatting and clearly label as untrusted input
-* Validate tool inputs
+* Validate tool inputs, use schema validation
 * Implement allow-lists for commands in early versions (read-commands only)
 * Require explicit approval for any writes
 
