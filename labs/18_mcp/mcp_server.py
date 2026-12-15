@@ -15,6 +15,8 @@ mcp = FastMCP(
 
 def run_command(device_name: str, command: str) -> str:
     '''Helper that executes an arbitrary command on a device.'''
+    if device_name not in testbed.devices:
+        raise ValueError('Requested device not found in the inventory.')
     device = testbed.devices[device_name]
     device.connect(via='cli', log_stdout=False)
     output = device.execute(command)
@@ -35,6 +37,8 @@ def get_interfaces(device: str) -> dict:
     Get the status of all interfaces on a device.
     Use this when the user asks about interfaces, IPs, or link status.
     '''
+    if device not in testbed.devices:
+        raise ValueError('Requested device not found in the inventory.')
     device_obj = testbed.devices[device]
     device_obj.connect(via='cli', log_stdout=False)
     parsed = device_obj.parse('show ip interface brief')
@@ -58,8 +62,20 @@ def run_show_command(device: str, command: str) -> str:
     Only use for `show` commands (read-only). Never use for configuration commands.
     '''
     if not command.strip().startswith('show'):
-        return 'Error: Only `show` command are allowed.'
+        raise ValueError('Error: Only `show` command are allowed.')
     return run_command(device, command)
+
+@mcp.resource('lab://inventory')
+def inventory() -> str:
+    data = {
+        'testbed': testbed.name,
+        'devices': {
+            n: {'os': d.os, 'type': d.type}
+            for n, d in testbed.devices.items()
+        }
+    }
+    return json.dumps(data, indent=2)
+
 
 if __name__ == '__main__':
     mcp.run(transport='streamable-http', host='0.0.0.0', port=8000)
