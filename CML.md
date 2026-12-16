@@ -36,7 +36,7 @@ r2 = lab.create_node("R2", "cat8000v", 500, 100)
 r1_i1 = r1.create_interface()
 r2_i1 = r2.create_interface(slot=2)
 # Link interfaces:
-lab.create_link(r1_i1, r2_i1)
+link = lab.create_link(r1_i1, r2_i1)
 
 # Alternatively, use the convenience function:
 lab.connect_two_nodes(r1, r2)
