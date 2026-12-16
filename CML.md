@@ -13,6 +13,13 @@ Typical pipeline with CML:
 
 REST API swagger documentation in CML: Tools > API Documentation
 
+REST API Authentication:
+* Authentication request:
+  `POST https://<CML_HOST>/api/v0/authenticate`
+  Body: `{"username": "admin", "password": "secret"}`
+  Returns JWT token
+* Subsequent requests:
+  `Authorization: Bearer <token>`
 # Python library
 
 ``` sh

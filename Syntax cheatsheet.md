@@ -36,7 +36,7 @@ ansible-galaxy collection install cisco.ios
 
 ``` yaml
 # 1. Gather device facts (no required parameters.)
-cisco.ios.ios_facts
+cisco.ios.ios_facts:
 # Provides variables: ansible_net_model, ansible_net_version, ansible_net_serial,
 #   ansible_net_hostname, ansible_net_interfaces, ansible_net_ospf,..
 

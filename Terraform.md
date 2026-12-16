@@ -71,7 +71,7 @@ provider "iosxe" {
 ```
 * **Declare** provider in the configuration under the `terraform > required_providers` block
 * **Initialize** with `terraform init`
-* **Configure** in the `provider block`
+* **Configure** in the `provider` block
 
 Define resource using the provider:
 ``` hcl
@@ -312,6 +312,7 @@ Workflow:
 	* current recorded state
 	* actual resources in the infrastructure
   When using `-detailed-exitcode`, exit code 0 = no changes, 1 = error, 2 = changes present.
+  With `-out` flag - save plan to a binary file, then `terraform apply <file>` guarantees exactly this plan is executed.
 * `terraform apply` - update the infrastructure
 * `terraform destroy` - remove infrastructure previously created
 

@@ -28,11 +28,22 @@ git push -u origin main
 `-u` - "--set-upstream", links current branch with the remote branch. Can do simply  `git push` after that.
 When cloning a repo, it links automatically.
 
+Git pull:
+`git pull` = `git fetch` + `git merge`
+
+* `git pull origin main` - normal pull, local and remote commits are merged, **merge commit** is added
+* `git pull --rebase origin main` - lifts up local commits, updates local base to the latest remote commit, put local commits on to[]
+
 Stash:
 * `git stash`
 * `git stash pop`
 * `git stash list`
 
+Git reflog `git reflog`:
+* records every HEAD movement (commits, checkouts, resets, rebases, merges)
+* allows to recover lost commits - shows commit hash or deleted commit
+* local only
+* records are pruned, usually after 30-90 days
 # Branches
 Change branch:
 ``` sh

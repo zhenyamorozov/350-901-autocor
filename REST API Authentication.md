@@ -65,10 +65,10 @@ Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 # JWT (JSON Web Token)
 
 1. Client sends a POST auth request with credentials to API server
-2. Server checks creds and creates a JWT that look like `xxxxx.yyyyy.zzzzz` and contains:
+2. Server checks creds and creates a JWT that is *Base64UrlEncoded*, looks like `xxxxx.yyyyy.zzzzz`, and contains:
     * **Header**: defines the algorithm (HS256)
     * **Payload**: "claims" (`user_id: 123, role: admin, exp: 1 hour`)
-    * **Signature**: based on header and payload signed using a **Secret Provate Key** (only known by server)
+    * **Signature**: based on header and payload signed using a **Secret Private Key** (only known by server)
 3. Server sends the JWT back to the client in response body.
 4. Client saves the token in memory or local storage.
 5. Client attaches the token to the ``Authorization`` header of every subsequent request: ``Authorization: Bearer xxxxx.yyyyy.zzzzz``
