@@ -82,7 +82,7 @@ Internal:
 	* Familiar to Windows administrators
 	* Windows license required
 	* Web enrollment required IIS
-* EJBCA - Enterprise Java ...:
+* EJBCA - Enterprise Java Beans Certificate Authority:
 	* Full-featured PKI (CRL, OCSP, SCEP, EST, ACME)
 	* Web administration interface
 	* Available as Docker container

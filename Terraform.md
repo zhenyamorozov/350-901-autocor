@@ -308,9 +308,9 @@ Workflow:
 * `terraform init` - initialize working directory and download providers
 * `terraform validate` - ensure configuration is syntactically correct and all references are valid
 * `terraform plan` - plan and show actions that will be taken. Refreshes state information by comparng:
-	* desired configuration
-	* current recorded state
-	* actual resources in the infrastructure
+  * desired configuration
+  * current recorded state
+  * actual resources in the infrastructure
   When using `-detailed-exitcode`, exit code 0 = no changes, 1 = error, 2 = changes present.
   With `-out` flag - save plan to a binary file, then `terraform apply <file>` guarantees exactly this plan is executed.
 * `terraform apply` - update the infrastructure
@@ -345,9 +345,27 @@ terraform {
 }
 ```
 
+State locking:
+* Prevents two people from running `terraform apply` at the same time.
+* Prevents "Concurrent writes"
+* Implementation depends on the backend where the state file is stored:
+  * S3 (stores state file) + DynamoDB (stores lock)
+  * Terraform Cloud / Enterprise - HashiCorp manages locking
+  * Gitlab / Github - via platform internal API
+  * Azure blob storage - uses "blob lease"
+  * Local file - no state locking
+
+Manipulate objects in state file. After making changes (if needed) in the `.tf` files:
+* Rename a resource in state file without destroying and recreating the actual hardware:
+  ``` sh
+  terraform state mv iosxe_vlan.old_name iosxe_vlan.new_name
+  ```
+* Forget a resource (remove from the state file but keep the hardware):
+  ``` sh
+    terraform state rm iosxe_vlan.resource_to_remove
+  ```
 
 # 🧪 Terraform
-
 
 # 🧪Lab: Pure Routing Dependency Chain (R1, R2, R3)
 

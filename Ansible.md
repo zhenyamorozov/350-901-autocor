@@ -27,6 +27,10 @@ ansible-doc cisco.ios.ios_bgp_global
 * config options and suboptions
 * examples
 
+**Ansible Vault** - encrypts (AES-256) sensitive data at rest so they can be stored in Git:
+* Variable-level encryption: `ansible-vault encrypt secrets.yml`
+* File-level encryption: `ansible-vault encrypt_string "SuperSecer" --name "ansible_password"`
+
 # Inventory
 * YAML or INI - different formats and syntaxes
 * Nested groups

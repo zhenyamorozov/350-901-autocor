@@ -4,13 +4,23 @@ Encoding: XML (default) or JSON (with `Accept: application/yang-data+json` heade
 Data Structure: YANG
 Access: Configuration and operational data
 
-Base URI:
-``` http
-https://<device-ip>/restconf/data/<path-in-yang>
-```
+Base URI: `https://<device-ip>/restconf/data/<path-in-yang>`
 * `/restconf/data` - configuration
 * `/restconf/operations` - call RPCs/actions defined in YANG
 * `/restconf/streams` - consume event notifications via SSE (Server-Sent Events)
+
+The RESTCONF root path discovery:
+``` http
+GET /.well-known/host-meta HTTP/1.1
+Host: <device_ip_or_hostname>
+Accept: application/xrd+xml
+```
+Response:
+``` xml
+<XRD xmlns="http://docs.oasis-open.org/ns/xri/xrd-1.0">
+    <Link rel="restconf" href="/restconf"/>
+</XRD>
+```
 
 # Capabilities
 

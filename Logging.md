@@ -51,6 +51,8 @@ logging.basicConfig(
 	handlers=[
 		logging.FileHandler('automation.log')
 		logging.StreamHandler()
+		logging.SysLogHandler(...)
+		logging.HTTPHandler(...)
 	]
 )
 ```
