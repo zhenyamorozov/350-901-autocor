@@ -139,7 +139,30 @@ Can group your cert with CA certs in a bundle (single `.pem` file)
 Step 5 - Lifecycle
 * Track expiration dates. Use Prometheus to probe HTTPS applications and alert on certificates that are about to expire.
 * Automate renewal process. Use ACME or similar protocols.
+
+# CSR submission
+
+ACME - Automated Certificate Management Environment
+* protocol that automates issuance of certs
+* used by Lets Encrypt and others
+* software agent (client) proves the ownership to the CA
+
+ACME challenge types:
+* **HTTP-01**
+	* CA looks for a specific file `http://example.com/.well-known/acme-challenge/xyz`
+	* File contains a token
+	* Cannot be used for wildcards (`*.example.com`)
+* **DNS-01**
+	* CA looks up a DNS record `_acme-challenge.example.com`
+	* DNS zone contains a TXT record with the token
+	* Proves control over the entire zone `*.example.com`
+* **TLS-ALPN01**
+	* Uses TSL extension ALPN to negotiate a handshake
+	* Server must support ALPN-extension
+	* Client and server perform TLS handshake, server proves ownership by signing a piece of data with a private key
+
 # Ubuntu
+
 OS-level cert storage: `/etc/ssl/certs`
 
 ![[Pasted image 20261214002749.png]]

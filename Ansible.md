@@ -47,6 +47,11 @@ ansible-doc cisco.ios.ios_bgp_global
 * `ignore_errors: yes` - ignore task errors (exit code 0).
 * `failed_when` - define custom failure conditions.
 
+Handle errors and cleanup:
+* `block` - "try" - groups "risky" tasks, if any task inside the block fails, the block execution stops
+* `rescue` - "except" - groups tasks that perform revert in case of failure
+* `always` - "finally" - groups tasks that are executed no matter of the success, clean up, sending final report
+
 Task execution order:
 1. `pre_tasks`
 2. `roles`

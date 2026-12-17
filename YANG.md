@@ -12,8 +12,8 @@ Sources:
 
 Building blocks:
 * **module**: top-level definition
-* **container**: grouping or related data (single object with set of attributes)
-* **list**: collection of repeated items with unique keys (=python list of dictionaries)
+* **container**: grouping of related data, single object with set of attributes (=python dict)
+* **list**: collection of repeated items with unique keys (=python list of dicts)
 * **leaf**: single value (=python scalar/string/int)
 * **leaf-list**: multiple values of the same type for a single node (=python list of scalars)
 * **typedef**: custom data types

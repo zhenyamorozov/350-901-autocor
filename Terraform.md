@@ -314,6 +314,7 @@ Workflow:
   When using `-detailed-exitcode`, exit code 0 = no changes, 1 = error, 2 = changes present.
   With `-out` flag - save plan to a binary file, then `terraform apply <file>` guarantees exactly this plan is executed.
 * `terraform apply` - update the infrastructure
+* `terraform apply -refresh-only` - update the state file to match the actual current state of the infrastructure without making any changes
 * `terraform destroy` - remove infrastructure previously created
 
 # State

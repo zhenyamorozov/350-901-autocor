@@ -103,6 +103,10 @@ def inventory() -> str:
         }
     }
     return json.dumps(data, indent=2)
+# Resource URIs can contain placeholders. Each placeholder must have a matching parameter:
+@mcp.resource('interface://{device}/{ifname}')
+def get_iface(device: str, ifname: str) -> dict:
+	...
 
 # Implement prompts
 @mcp.prompt

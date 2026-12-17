@@ -13,6 +13,10 @@ ip access-list extended GUEST_INTERNET
 * `=======` separates two conflicting versions
 * `>>>>>>> feature/acl-fix` ends with the other side, shows the incoming branch name and commit
 
+Merge commit has 2 parents:
+* `HEAD^` (or `HEAD^1`) - first parent (`main` - where we are merging **into**)
+* `HEAD^2` - second parent (`feature` - where we are merging **from**)
+
 What is `origin`?
 ``` sh
 git remote set-url origin git@gitlab.example.com:yourusername/your-repo.git
@@ -86,3 +90,4 @@ Use:
 * `git reset` - for local cleanup
 * `git restore` - for a specific file
 
+`git checkout -- <file_name>` - ==DANGER==  discard uncommitted changes to a file and restore last committed version
