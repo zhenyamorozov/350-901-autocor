@@ -358,8 +358,8 @@ Create subscription using gNMI (YANG Suite - installed locally):
 	* select openconfig-interfaces > interfaces > interface > name = `GigabitEthernet1`
 	* interface > state > counters > in-unicast-pkts (select)
 * **Build RPC**. Generates the RPC:
-	```
-{
+``` json
+{ 
   "subscribe": {
     "subscription": [
       {
@@ -393,9 +393,9 @@ Create subscription using gNMI (YANG Suite - installed locally):
     "encoding": "JSON_IETF"
   }
 }
-	```
-	`sampleInterval` is defined in NANOSECONDS.
-	* **Run RPC(s)**
+```
+`sampleInterval` is defined in NANOSECONDS.
+* **Run RPC(s)**
 
 ![[Pasted image 20261211030227.png]]
 

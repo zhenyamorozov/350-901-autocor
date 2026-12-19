@@ -7,7 +7,7 @@ Components of IaC:
 	* Version-controllable
 	* Reviewable
 2. Deployment Engines:
-	*  Terraform - infra provisioning, API-based; declarative, state-tracking
+	* Terraform - infra provisioning, API-based; declarative, state-tracking
 	* Ansible - configuration management, device automation; declarative modules, imperative tasks
 	* Nornir - python-based automation; programmatic, flexible
 	* Python scripts - full control, custom workflows
