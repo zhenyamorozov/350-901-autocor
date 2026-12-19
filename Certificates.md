@@ -46,10 +46,10 @@ PKI components:
 	* For internal CAs, must add it to the trust store on all client devices
 
 Certificate signing workflow:
-![[Pasted image 20261214011851.png]]
+![Certificate Signing Request Workflow](images/Certificate_Signing_Request_Workflow.png)
 
 Trust chains and Intermediary CAs:
-![[Pasted image 20261214012314.png]]
+![PKI Certificate Hierarchy](images/PKI_Certificate_Hierarchy.png)
 
 Certificate revocation:
 * CRL - Certificate Revocation Lists
@@ -60,7 +60,7 @@ Certificate revocation:
 	* client sends cert serial number, OCSP responder replies with "good", "revoked", or "unknown"
 
 TLS and certificate validation:
-![[Pasted image 20261214013456.png]]
+![TLS Handshake with PKI Validation](images/TLS_Handshake_with_PKI_Validation.png)
 
 
 **Perfect Forward Secrecy (PFS)**
@@ -165,7 +165,7 @@ ACME challenge types:
 
 OS-level cert storage: `/etc/ssl/certs`
 
-![[Pasted image 20261214002749.png]]
+![Linux CA Certificates Directory Listing](images/Linux_CA_Certificates_Directory_Listing.png)
 
 Contains symlinks to actual cert files:
 * Human-friendly name

@@ -397,6 +397,6 @@ Create subscription using gNMI (YANG Suite - installed locally):
 `sampleInterval` is defined in NANOSECONDS.
 * **Run RPC(s)**
 
-![[Pasted image 20261211030227.png]]
+![YANG Suite gNMI Interface](images/YANG_Suite_gNMI_Interface.png)
 
-![[Pasted image 20261211030323.png]]
+![gNMI Subscription Result JSON](images/gNMI_Subscription_Result_JSON.png)

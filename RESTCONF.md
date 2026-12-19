@@ -76,7 +76,7 @@ Address of interface:
 /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1/ipv4/address
 ```
 Response matches the YANG model:
-![[Pasted image 20261123183551.png]]
+![RESTCONF Response Model Mirroring](images/RESTCONF_Response_Model_Mirroring.png)
 
 Request payload must match the model.
 Can send multiple payloads in one request.

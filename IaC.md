@@ -19,7 +19,7 @@ Components of IaC:
 	* **Apply** in a controlled scope (dev/stage - > prod)
 	* **Monitor** to detect drift
 
-![[Pasted image 20261130214635.png]]
+![Network Automation Change Cycle](images/Network_Automation_Change_Cycle.png)
 
 Benefits:
 * Consistency at scale

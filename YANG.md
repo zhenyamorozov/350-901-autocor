@@ -68,8 +68,8 @@ container system {
 }
 ```
 
-![[Pasted image 20261123011929.png]]
-![[Pasted image 20261123012022.png]]
+![YANG Module Structure Part 1](images/YANG_Module_Structure_Part1.png)
+![YANG Module Structure Part 2](images/YANG_Module_Structure_Part2.png)
 
 Each module must have the following sections:
 * Module name: must be the same as the module's filename.

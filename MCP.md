@@ -126,6 +126,6 @@ if __name__ == '__main__':
 
 Code: `18_mcp/`
 
-![[Pasted image 20261216021428.png]]
+![OpenWebUI MCP Connection Settings](images/OpenWebUI_MCP_Connection_Settings.png)
 
-![[Pasted image 20261216021534.png]]
+![OpenWebUI Tool Selection Menu](images/OpenWebUI_Tool_Selection_Menu.png)

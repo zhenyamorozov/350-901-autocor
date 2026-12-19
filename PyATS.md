@@ -172,7 +172,7 @@ The order of redirects is important.
 * Python script
 * Does not contain the tests, but simply defines how the test should start, what files executed, which testbed applies
 * `AEtest` provides simple structure for setup, test cases, and cleanup.
-![[Pasted image 20261206020911.png]]
+![PyATS Testing Framework Architecture](images/PyATS_Testing_Framework_Architecture.png)
 
 Run:
 ``` sh
